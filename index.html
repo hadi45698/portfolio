@@ -2,18 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdul Hadi · Student Portfolio</title>
-    <!-- Google Fonts for clean typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Abdul Hadi - Awesome Portfolio</title>
     <style>
-        /* ---------- RESET & BASE ---------- */
+        /* ---------- RESET & GLOBAL ---------- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         html {
@@ -21,1344 +18,841 @@
         }
 
         body {
-            font-family: "Inter", sans-serif;
-            background: #f6f9fc;
-            color: #1e293b;
-            line-height: 1.6;
-            padding: 0;
-            overflow-x: hidden;
+            background: #0a0e1a;
+            min-height: 100vh;
+            padding: 15px;
         }
 
-        .container {
-            max-width: 1200px;
+        /* ---------- MAIN WRAPPER ---------- */
+        .wrapper {
+            max-width: 1350px;
             margin: 0 auto;
-            padding: 2rem 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 40px 40px 30px 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            border: 2px solid rgba(255, 215, 0, 0.12);
         }
 
-        /* ---------- TOP NAVBAR ---------- */
-        .top-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(11, 42, 74, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 0.8rem 2rem;
+        /* ============================================================
+               NAVBAR - TOP (SIDEBAR HATAYA)
+               ============================================================ */
+        .navbar {
+            background: linear-gradient(135deg, #0a2472, #1b4a9a);
+            padding: 16px 35px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-            animation: slideDown 0.6s ease forwards;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 4px solid #ffb703;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 30px rgba(10, 36, 114, 0.3);
         }
 
-        @keyframes slideDown {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .top-nav .logo {
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             color: white;
-            font-size: 1.3rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
             text-decoration: none;
+        }
+
+        .navbar .logo .logo-img {
+            width: 45px;
+            height: 45px;
+            background: #ffb703;
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            color: #0a2472;
+            border: 2px solid white;
         }
 
-        .top-nav .logo span {
-            background: linear-gradient(to right, #f9d976, #f39f86);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .navbar .logo span {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
         }
 
-        .top-nav .logo i {
-            color: #f9d976;
-            font-size: 1.2rem;
-            animation: spin 4s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
+        .navbar .logo span .highlight {
+            color: #ffb703;
         }
 
         .nav-links {
             display: flex;
-            gap: 1.8rem;
             list-style: none;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.75);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            padding: 0.3rem 0;
-            border-bottom: 2px solid transparent;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #f9d976;
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover {
-            color: #f9d976;
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 5px;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 26px;
-            height: 2.5px;
-            background: white;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(5px, -5px);
-        }
-
-        /* ---------- SIDEBAR ---------- */
-        .sidebar-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .sidebar-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .sidebar {
-            position: fixed;
-            top: 0;
-            right: -320px;
-            width: 300px;
-            height: 100%;
-            background: linear-gradient(180deg, #0b2a4a 0%, #1b3b5c 100%);
-            z-index: 1001;
-            padding: 2rem 1.8rem;
-            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
-            overflow-y: auto;
-        }
-
-        .sidebar.open {
-            right: 0;
-        }
-
-        .sidebar .close-btn {
-            position: absolute;
-            top: 1.2rem;
-            right: 1.2rem;
-            background: rgba(255, 255, 255, 0.08);
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .sidebar .close-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: rotate(90deg);
-        }
-
-        .sidebar .brand {
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 2.5rem;
-            padding-top: 0.5rem;
-        }
-
-        .sidebar .brand span {
-            background: linear-gradient(to right, #f9d976, #f39f86);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .sidebar .nav-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-        }
-
-        .sidebar .nav-list li a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 1.05rem;
-            font-weight: 500;
-            padding: 0.8rem 1rem;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .sidebar .nav-list li a i {
-            width: 1.5rem;
-            color: #f9d976;
-            font-size: 1.1rem;
-        }
-
-        .sidebar .nav-list li a:hover {
-            background: rgba(255, 255, 255, 0.06);
-            color: #f9d976;
-            transform: translateX(5px);
-        }
-
-        .sidebar .sidebar-footer {
-            position: absolute;
-            bottom: 2rem;
-            left: 1.8rem;
-            right: 1.8rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 0.8rem;
-        }
-
-        .sidebar .sidebar-footer .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 0.8rem;
-        }
-
-        .sidebar .sidebar-footer .social-links a {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-        }
-
-        .sidebar .sidebar-footer .social-links a:hover {
-            color: #f9d976;
-            transform: translateY(-3px) scale(1.1);
-        }
-
-        /* ---------- MAIN CONTENT OFFSET ---------- */
-        .main-content {
-            padding-top: 70px;
-        }
-
-        /* ---------- SCROLL ANIMATIONS ---------- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-scale {
-            opacity: 0;
-            transform: scale(0.85);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .reveal-scale.active {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-60px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .reveal-left.active {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(60px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .reveal-right.active {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        /* Stagger children with animation */
-        .stagger-children>* {
-            opacity: 0;
-            transform: translateY(40px) scale(0.95);
-            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .stagger-children.active>*:nth-child(1) {
-            transition-delay: 0.05s;
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        .stagger-children.active>*:nth-child(2) {
-            transition-delay: 0.13s;
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        .stagger-children.active>*:nth-child(3) {
-            transition-delay: 0.21s;
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        .stagger-children.active>*:nth-child(4) {
-            transition-delay: 0.29s;
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        /* ---------- CARD / GLASS ---------- */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border-radius: 2.5rem;
-            padding: 2rem 2.5rem;
-            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 30px 50px -16px rgba(0, 20, 40, 0.12);
-        }
-
-        /* ---------- HEADER / HERO ---------- */
-        .hero {
-            display: flex;
+            gap: 8px;
             flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 3rem;
-            background: linear-gradient(135deg, #0b2a4a 0%, #1b3b5c 100%);
+        }
+
+        .nav-links li a {
             color: white;
-            border-radius: 2.5rem;
-            padding: 2.5rem 3rem;
-            box-shadow: 0 20px 30px -10px rgba(11, 42, 74, 0.25);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 50px;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid transparent;
+            display: block;
+        }
+
+        .nav-links li a:hover {
+            background: #ffb703;
+            color: #0a2472;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 183, 3, 0.3);
+            border-color: white;
+        }
+
+        .nav-links li a.active {
+            background: #ffb703;
+            color: #0a2472;
+        }
+
+        /* Mobile menu toggle button */
+        .menu-toggle {
+            display: none;
+            background: #ffb703;
+            border: none;
+            color: #0a2472;
+            font-size: 28px;
+            padding: 6px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .menu-toggle:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* ============================================================
+               HERO SECTION
+               ============================================================ */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 36, 114, 0.88), rgba(26, 67, 153, 0.78)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80') center/cover no-repeat;
+            padding: 80px 60px 70px;
+            text-align: center;
+            color: white;
+            border-bottom: 8px solid #ffb703;
             position: relative;
             overflow: hidden;
-            animation: heroGlow 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes heroGlow {
-            0% { box-shadow: 0 20px 30px -10px rgba(11, 42, 74, 0.25); }
-            100% { box-shadow: 0 30px 50px -5px rgba(11, 42, 74, 0.4), 0 0 80px rgba(249, 217, 118, 0.05); }
         }
 
         .hero::before {
             content: '';
             position: absolute;
             top: -50%;
-            right: -20%;
-            width: 60%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(249, 217, 118, 0.06) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            animation: shimmer 8s ease-in-out infinite alternate;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-10%) scale(1); }
-            100% { transform: translateX(10%) scale(1.1); }
-        }
-
-        .hero-left h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-            position: relative;
-            z-index: 1;
-            animation: fadeInUp 1s ease forwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero-left h1 span {
-            background: linear-gradient(to right, #f9d976, #f39f86);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 100% 50%; }
-        }
-
-        .hero-left .tagline {
-            font-size: 1.1rem;
-            opacity: 0.85;
-            margin-top: 0.3rem;
-            font-weight: 400;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 1;
-            animation: fadeInUp 1.2s ease forwards;
-        }
-
-        .hero-left .tagline i {
-            color: #f9d976;
-            animation: bounce 2s ease-in-out infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-
-        .hero-right {
-            display: flex;
-            gap: 1.8rem;
-            flex-wrap: wrap;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 0.8rem 1.8rem;
-            border-radius: 60px;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            position: relative;
-            z-index: 1;
-            animation: fadeInUp 1.4s ease forwards;
-        }
-
-        .hero-right a {
-            color: white;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            padding: 0.4rem 0.2rem;
-            border-bottom: 2px solid transparent;
-        }
-
-        .hero-right a:hover {
-            border-bottom-color: #f9d976;
-            opacity: 0.9;
-            transform: translateY(-2px) scale(1.02);
-        }
-
-        .hero-right a:hover i {
-            animation: bounce 0.5s ease;
-        }
-
-        .hero-right i {
-            font-size: 1.2rem;
-            color: #f9d976;
-        }
-
-        /* ---------- SECTION TITLES ---------- */
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            margin-bottom: 1.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .section-title i {
-            color: #1b3b5c;
-            background: rgba(27, 59, 92, 0.08);
-            padding: 0.5rem;
-            border-radius: 14px;
-            font-size: 1.4rem;
-            transition: all 0.3s ease;
-        }
-
-        .section-title:hover i {
-            transform: rotate(20deg) scale(1.1);
-            background: rgba(27, 59, 92, 0.15);
-        }
-
-        /* ---------- PROJECT GRID ---------- */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.8rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 2rem;
-            padding: 1.8rem 1.8rem 2rem;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            border: 1px solid rgba(0, 0, 0, 0.02);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(27, 59, 92, 0.02), transparent 60%);
-            pointer-events: none;
-            border-radius: 2rem;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(249, 217, 118, 0.03), transparent 60%);
-            opacity: 0;
-            transition: opacity 0.6s ease;
-            pointer-events: none;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 215, 0, 0.08), transparent 60%);
+            animation: heroShine 8s infinite alternate;
         }
 
-        .project-card:hover::before {
-            opacity: 1;
+        @keyframes heroShine {
+            0% { transform: translateX(-20%) rotate(0deg); }
+            100% { transform: translateX(20%) rotate(5deg); }
         }
 
-        .project-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 28px 48px -16px rgba(0, 32, 64, 0.18);
-            border-color: #dce8f2;
-        }
-
-        .project-card .icon {
-            font-size: 2.2rem;
-            margin-bottom: 0.6rem;
-            color: #1b3b5c;
+        .hero-content {
             position: relative;
-            z-index: 1;
-            transition: all 0.3s ease;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        .project-card:hover .icon {
-            transform: scale(1.15) rotate(-5deg);
-            color: #f9d976;
-        }
-
-        .project-card h3 {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 0.3rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .project-card p {
-            color: #475569;
-            font-size: 0.95rem;
-            margin-bottom: 1.2rem;
-            flex: 1;
-            position: relative;
-            z-index: 1;
-        }
-
-        .project-card .tech-tag {
+        .hero .hero-badge {
             display: inline-block;
-            background: #eef4f9;
-            padding: 0.2rem 1rem;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #1b3b5c;
-            letter-spacing: 0.02em;
-            align-self: flex-start;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-            transition: all 0.3s ease;
+            background: #ffb703;
+            color: #0a2472;
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 30px rgba(255, 183, 3, 0.4);
+            animation: pulse 2s infinite;
         }
 
-        .project-card:hover .tech-tag {
-            background: #1b3b5c;
-            color: white;
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
 
-        .btn-group {
-            display: flex;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-            margin-top: auto;
-            position: relative;
-            z-index: 1;
+        .hero h1 {
+            font-size: 58px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: #f1f5f9;
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 0.85rem;
-            color: #1e293b;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: all 0.5s ease;
-            transform: translate(-50%, -50%);
-        }
-
-        .btn:hover::after {
-            width: 300px;
-            height: 300px;
-        }
-
-        .btn-primary {
-            background: #1b3b5c;
-            color: white;
-        }
-
-        .btn-primary i {
-            color: #f9d976;
-        }
-
-        .btn-primary:hover {
-            background: #0f2a42;
-            transform: translateY(-3px) scale(0.97);
-            box-shadow: 0 8px 20px -8px rgba(27, 59, 92, 0.4);
-        }
-
-        .btn-outline {
-            border: 1px solid #dce5ec;
-            background: transparent;
-        }
-
-        .btn-outline:hover {
-            background: #eef4f9;
-            border-color: #b0c8db;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
-        }
-
-        /* ---------- INFO ROW ---------- */
-        .info-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem 2rem;
-            background: white;
-            border-radius: 2rem;
-            padding: 1.5rem 2rem;
-            margin: 2.5rem 0 2rem;
-            align-items: center;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
-            border: 1px solid #edf2f7;
-            transition: all 0.3s ease;
-        }
-
-        .info-row:hover {
-            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.06);
-            transform: translateY(-2px);
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-size: 0.98rem;
-            color: #1e293b;
-        }
-
-        .info-item i {
-            color: #1b3b5c;
-            width: 1.8rem;
-            font-size: 1.3rem;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .info-item:hover i {
-            transform: scale(1.2) rotate(5deg);
-            color: #f9d976;
-        }
-
-        .info-item a {
-            color: #1b3b5c;
-            text-decoration: none;
-            font-weight: 500;
-            border-bottom: 1px dotted #b6ccdf;
-            transition: all 0.3s ease;
-        }
-
-        .info-item a:hover {
-            border-bottom-color: #1b3b5c;
-            color: #f9d976;
-        }
-
-        /* ---------- TAG CLOUD ---------- */
-        .tag-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem 1.2rem;
-            margin: 1.5rem 0 0.5rem;
-        }
-
-        .tag-cloud span {
-            background: #eef4f9;
-            padding: 0.4rem 1.4rem;
-            border-radius: 40px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #1b3b5c;
-            transition: all 0.4s ease;
-            cursor: default;
-        }
-
-        .tag-cloud span:hover {
-            background: #1b3b5c;
-            color: white;
-            transform: translateY(-4px) scale(1.05);
-            box-shadow: 0 8px 20px -8px rgba(27, 59, 92, 0.3);
-        }
-
-        .tag-cloud span i {
-            margin-right: 0.4rem;
-            color: #f9d976;
-            transition: all 0.3s ease;
-        }
-
-        .tag-cloud span:hover i {
-            color: #f9d976;
-            transform: rotate(20deg);
-        }
-
-        /* ---------- FOOTER ---------- */
-        .footer {
-            margin-top: 3rem;
-            border-radius: 2rem;
-            background: linear-gradient(135deg, #0b2a4a 0%, #1b3b5c 100%);
-            color: white;
-            padding: 2.5rem 3rem;
-            box-shadow: 0 20px 30px -10px rgba(11, 42, 74, 0.2);
-            animation: footerGlow 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes footerGlow {
-            0% { box-shadow: 0 20px 30px -10px rgba(11, 42, 74, 0.2); }
-            100% { box-shadow: 0 30px 50px -5px rgba(11, 42, 74, 0.35), 0 0 60px rgba(249, 217, 118, 0.03); }
-        }
-
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .footer-brand .made-by {
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .footer-brand .made-by span {
-            background: linear-gradient(to right, #f9d976, #f39f86);
+        .hero h1 span {
+            background: linear-gradient(to right, #ffb703, #ffd966);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        .footer-brand .tagline {
-            font-size: 0.9rem;
-            opacity: 0.7;
+        .hero p {
+            font-size: 22px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem 2.5rem;
-        }
-
-        .footer-links .link-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .footer-links .link-group .label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            opacity: 0.5;
-            font-weight: 600;
-        }
-
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.85);
+        .hero .hero-btn {
+            display: inline-block;
+            background: #ffb703;
+            color: #0a2472;
+            padding: 16px 45px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 800;
             text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 30px rgba(255, 183, 3, 0.4);
+            border: 2px solid transparent;
+        }
+
+        .hero .hero-btn:hover {
+            background: transparent;
+            color: #ffb703;
+            border-color: #ffb703;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(255, 183, 3, 0.3);
+        }
+
+        .hero .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .hero .hero-stats div {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(6px);
+            padding: 12px 30px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .hero .hero-stats div strong {
+            font-size: 28px;
+            color: #ffb703;
+            display: block;
+        }
+
+        .hero .hero-stats div span {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        /* ========== MAIN CONTENT (NO SIDEBAR) ========== */
+        .main-content {
+            padding: 35px 40px 20px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 35px;
+            padding: 35px 40px;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            border-left: 10px solid #2a6bb0;
+            transition: 0.35s;
+        }
+
+        .section-card:nth-child(1) { border-left-color: #f9a826; }
+        .section-card:nth-child(2) { border-left-color: #2ecc71; }
+        .section-card:nth-child(3) { border-left-color: #e74c8b; }
+        .section-card:nth-child(4) { border-left-color: #9b59b6; }
+        .section-card:nth-child(5) { border-left-color: #f39c12; }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        .section-card h2 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #0a2472;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            padding: 0.2rem 0;
-            border-bottom: 1px solid transparent;
+            gap: 12px;
+            background: linear-gradient(145deg, #0a2472, #2a6bb0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .footer-links a:hover {
-            color: #f9d976;
-            border-bottom-color: #f9d976;
-            transform: translateX(5px) scale(1.02);
+        .section-card p, .section-card li {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #1e293b;
         }
 
-        .footer-links a i {
-            font-size: 1rem;
-            color: #f9d976;
-            width: 1.2rem;
-            transition: all 0.3s ease;
+        .detail-list {
+            list-style: none;
+        }
+        .detail-list li {
+            padding: 12px 0;
+            border-bottom: 2px dashed #e9edf4;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 10px 20px;
+            font-size: 18px;
+        }
+        .detail-list li:last-child {
+            border-bottom: none;
+        }
+        .detail-list .label {
+            font-weight: 700;
+            color: #0a2472;
+            min-width: 150px;
+            font-size: 18px;
         }
 
-        .footer-links a:hover i {
-            transform: rotate(10deg) scale(1.1);
+        .badge {
+            padding: 5px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-block;
+        }
+        .badge-blue { background: #2a6bb0; color: white; }
+        .badge-gold { background: #f9a826; color: #0a2472; }
+        .badge-green { background: #2ecc71; color: #0a2472; }
+        .badge-pink { background: #e74c8b; color: white; }
+        .badge-purple { background: #9b59b6; color: white; }
+
+        /* Project Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .project-item {
+            background: linear-gradient(145deg, #f8fbff, #eef4fa);
+            padding: 25px 22px;
+            border-radius: 28px;
+            border: 2px solid #e2e8f0;
+            transition: 0.35s;
+        }
+        .project-item:hover {
+            border-color: #f9a826;
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(249, 168, 38, 0.12);
+            background: white;
+        }
+        .project-item h3 {
+            font-size: 22px;
+            color: #0a2472;
+            margin-bottom: 8px;
+        }
+        .project-item p {
+            font-size: 16px;
+            color: #475569;
+            margin-bottom: 14px;
+        }
+        .project-item a {
+            background: #0a2472;
+            color: white;
+            padding: 8px 22px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-block;
+            transition: 0.3s;
+            border: 2px solid #0a2472;
+        }
+        .project-item a:hover {
+            background: #f9a826;
+            border-color: #f9a826;
+            color: #0a2472;
         }
 
-        .footer-bottom {
-            margin-top: 1.8rem;
-            padding-top: 1.2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        /* Contact Bar */
+        .contact-bar {
+            background: linear-gradient(135deg, #0a2472, #1b4a9a);
+            padding: 22px 30px;
+            border-radius: 30px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 0.8rem;
-            font-size: 0.85rem;
-            opacity: 0.6;
+            color: white;
+            box-shadow: 0 10px 30px rgba(10, 36, 114, 0.25);
+        }
+        .contact-bar a {
+            color: #ffd966;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact-bar a:hover {
+            color: white;
+            text-decoration: underline;
         }
 
-        .footer-bottom .heart-pulse {
-            display: inline-block;
-            animation: heartPulse 1.5s ease-in-out infinite;
-            color: #f39f86;
+        /* Profile Photo (Now in Hero Section) */
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
         }
 
-        @keyframes heartPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.3); }
+        .profile-photo-large {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #ffd966;
+            border: 6px solid #ffb703;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: #0a2472;
+            cursor: pointer;
+            transition: 0.4s;
+            background-image: url('');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 0 8px rgba(255, 215, 0, 0.12);
+            flex-shrink: 0;
+        }
+        .profile-photo-large:hover {
+            transform: rotate(3deg) scale(1.05);
+            border-color: #fff;
+        }
+        .profile-photo-large span {
+            background: rgba(0,0,0,0.5);
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: white;
+            font-size: 13px;
+            backdrop-filter: blur(4px);
         }
 
-        /* ---------- RESPONSIVE ---------- */
-        @media (max-width: 768px) {
+        .profile-info h3 {
+            font-size: 28px;
+            color: #0a2472;
+        }
+        .profile-info p {
+            font-size: 17px;
+            color: #475569;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            margin: 0 30px 30px;
+            padding: 30px 25px 22px;
+            background: linear-gradient(135deg, #0a2472, #1b4a9a);
+            border-radius: 40px 40px 30px 30px;
+            color: white;
+            text-align: center;
+            border-top: 6px solid #ffb703;
+            box-shadow: 0 -6px 30px rgba(0,0,0,0.08);
+        }
+
+        .footer .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 25px;
+            margin-bottom: 18px;
+        }
+
+        .footer .footer-col h4 {
+            font-size: 19px;
+            margin-bottom: 6px;
+            color: #ffd966;
+        }
+
+        .footer .footer-col p, .footer .footer-col a {
+            font-size: 15px;
+            color: #cfdfff;
+            text-decoration: none;
+            display: block;
+            margin: 3px 0;
+        }
+        .footer .footer-col a:hover {
+            color: #ffb703;
+            text-decoration: underline;
+        }
+
+        .footer .footer-bottom {
+            border-top: 2px solid rgba(255, 215, 0, 0.15);
+            padding-top: 16px;
+            font-size: 15px;
+        }
+        .footer .footer-bottom span {
+            color: #ffb703;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 850px) {
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
             .nav-links {
                 display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 15px 0 5px;
+                border-top: 2px solid rgba(255, 255, 255, 0.1);
             }
-            .hamburger {
+
+            .nav-links.open {
                 display: flex;
             }
-            .top-nav {
-                padding: 0.6rem 1.2rem;
-            }
-            .container {
-                padding: 1.5rem 1rem;
-            }
-            .hero {
-                flex-direction: column;
-                align-items: start;
-                gap: 1.5rem;
-                padding: 2rem 1.5rem;
-            }
-            .hero-left h1 {
-                font-size: 2.2rem;
-            }
-            .hero-right {
+
+            .nav-links li a {
                 width: 100%;
-                justify-content: start;
-                background: transparent;
-                padding: 0;
-                border: none;
-                backdrop-filter: none;
-                gap: 1rem 1.8rem;
+                text-align: center;
+                padding: 12px 20px;
             }
-            .hero-right a {
-                border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+
+            .hero {
+                padding: 50px 25px 45px;
             }
-            .glass-card {
-                padding: 1.5rem;
+            .hero h1 {
+                font-size: 38px;
             }
-            .info-row {
+            .hero p {
+                font-size: 18px;
+            }
+            .hero .hero-stats {
+                gap: 20px;
+            }
+            .hero .hero-stats div {
+                padding: 8px 18px;
+            }
+
+            .main-content {
+                padding: 20px 18px;
+            }
+
+            .section-card {
+                padding: 25px 22px;
+                border-radius: 28px;
+            }
+            .section-card h2 {
+                font-size: 24px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-bar {
                 flex-direction: column;
-                align-items: start;
-                gap: 0.8rem;
-                padding: 1.2rem 1.5rem;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 18px 22px;
             }
-            .section-title {
-                font-size: 1.5rem;
-            }
-            .footer {
-                padding: 1.8rem 1.5rem;
-            }
-            .footer-content {
+
+            .profile-section {
                 flex-direction: column;
-                align-items: start;
-                gap: 1.5rem;
-            }
-            .footer-links {
-                flex-direction: column;
-                gap: 0.8rem;
-            }
-            .footer-bottom {
-                flex-direction: column;
+                align-items: center;
                 text-align: center;
             }
-            .sidebar {
-                width: 280px;
-                right: -300px;
+
+            .footer {
+                margin: 0 15px 15px;
+                padding: 22px 18px;
+            }
+            .footer .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 550px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .hero .hero-stats {
+                flex-direction: column;
+                align-items: center;
+            }
             .project-grid {
                 grid-template-columns: 1fr;
             }
-            .hero-left h1 {
-                font-size: 1.8rem;
+            .detail-list li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .detail-list .label {
+                min-width: auto;
+            }
+            .wrapper {
+                border-radius: 25px;
             }
             .hero {
-                padding: 1.5rem 1.2rem;
+                padding: 35px 18px 30px;
             }
-            .hero-right {
-                gap: 0.8rem 1.2rem;
+            .navbar .logo span {
+                font-size: 18px;
             }
-            .hero-right a {
-                font-size: 0.85rem;
-            }
-            .footer-brand .made-by {
-                font-size: 1.2rem;
-            }
-            .sidebar {
-                width: 260px;
-                right: -280px;
+            .profile-photo-large {
+                width: 100px;
+                height: 100px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== TOP NAVBAR ===== -->
-    <nav class="top-nav" id="topNav">
+<div class="wrapper">
+
+    <!-- ============================================================
+               NAVBAR - TOP (SIDEBAR HATAYA)
+               ============================================================ -->
+    <nav class="navbar">
         <a href="#" class="logo">
-            <i class="fas fa-code"></i>
-            Abdul <span>Hadi</span>
+            <div class="logo-img">AH</div>
+            <span>Abdul <span class="highlight">Hadi</span></span>
         </a>
-        <div class="nav-right">
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">👤 About</a></li>
+            <li><a href="#education">📚 Education</a></li>
+            <li><a href="#skills">⚡ Skills</a></li>
+            <li><a href="#projects">💻 Projects</a></li>
+            <li><a href="#contact">📬 Contact</a></li>
+        </ul>
     </nav>
 
-    <!-- ===== SIDEBAR OVERLAY ===== -->
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <!-- ============================================================
+               HERO SECTION
+               ============================================================ -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🌟 Welcome to My Portfolio</div>
+            <h1>I'm <span>Abdul Hadi</span></h1>
+            <p>15-year-old Web Developer & Digital Marketing Learner from Karachi, Pakistan.<br>
+            Building the future, one line of code at a time.</p>
+            <a href="#projects" class="hero-btn">🚀 View My Work</a>
 
-    <!-- ===== SIDEBAR ===== -->
-    <div class="sidebar" id="sidebar">
-        <button class="close-btn" id="closeSidebar" aria-label="Close menu">
-            <i class="fas fa-times"></i>
-        </button>
-        <div class="brand">Abdul <span>Hadi</span></div>
-        <ul class="nav-list">
-            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
-            <li><a href="#projects"><i class="fas fa-laptop-code"></i> Projects</a></li>
-            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
-            <li><a href="mailto:hadialtaf05@gmail.com"><i class="fas fa-envelope"></i> Email Me</a></li>
-            <li><a href="tel:+923142193672"><i class="fas fa-phone"></i> Call Me</a></li>
-        </ul>
-        <div class="sidebar-footer">
-            <div><i class="fas fa-map-pin" style="color: #f9d976;"></i> Shah Rasool Colony, Karachi</div>
-            <div><i class="fas fa-school" style="color: #f9d976;"></i> Wonder World Academy</div>
+            <div class="hero-stats">
+                <div>
+                    <strong>4+</strong>
+                    <span>Projects Built</span>
+                </div>
+                <div>
+                    <strong>3</strong>
+                    <span>Certifications</span>
+                </div>
+                <div>
+                    <strong>15</strong>
+                    <span>Years Young</span>
+                </div>
+            </div>
         </div>
+    </section>
+
+    <!-- ========== MAIN CONTENT (NO SIDEBAR) ========== -->
+    <div class="main-content">
+
+        <!-- Profile Section (Photo + Name) -->
+        <div class="profile-section">
+            <div class="profile-photo-large" id="photoUpload">
+                <span>📸 Add Photo</span>
+            </div>
+            <div class="profile-info">
+                <h3>👋 Hello! I'm Abdul Hadi</h3>
+                <p>📍 Shah Rasool Colony, Karachi, Pakistan</p>
+                <p>🎓 Student at Wonder World Academy</p>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <section id="about" class="section-card">
+            <h2>👤 About Me</h2>
+            <p style="font-size:18px; line-height:1.9;">
+                <strong>Assalam-o-Alaikum!</strong> I'm <strong>Abdul Hadi</strong>, a 15-year-old passionate learner 
+                from Karachi, Pakistan. I study at <strong>Wonder World Academy</strong> and have a deep love for 
+                technology, web development, and digital marketing. I love building websites, games, and creative 
+                projects. My mission is to become a full-stack developer and digital marketing expert, helping 
+                businesses grow online and inspiring other young learners in my community.
+            </p>
+            <br>
+            <p style="font-size:17px; background: #f0f7ff; padding: 14px 22px; border-radius: 20px; border-left: 6px solid #f9a826;">
+                🎯 <strong>My Goal:</strong> To create impactful digital solutions and never stop learning.
+            </p>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education" class="section-card">
+            <h2>📚 Education & Certificates</h2>
+            <ul class="detail-list">
+                <li><span class="label">🏫 School</span> Wonder World Academy, Karachi</li>
+                <li><span class="label">📖 Grade</span> Matriculation (9th)</li>
+                <li><span class="label">📍 Location</span> Shah Rasool Colony, Karachi</li>
+                <li><span class="label">🏅 Certificate</span> Basic HTML & CSS <span class="badge badge-blue">Completed</span></li>
+                <li><span class="label">📘 Current Course</span> Digital Marketing <span class="badge badge-gold">Learning</span></li>
+            </ul>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section-card">
+            <h2>⚡ My Skills</h2>
+            <ul class="detail-list">
+                <li><span class="label">🔹 HTML5</span> <span class="badge badge-blue">Expert</span></li>
+                <li><span class="label">🔹 CSS3</span> <span class="badge badge-blue">Advanced</span></li>
+                <li><span class="label">🔹 Digital Marketing</span> <span class="badge badge-gold">Learning</span></li>
+                <li><span class="label">🔹 Communication</span> <span class="badge badge-green">Good</span></li>
+                <li><span class="label">🔹 Problem Solving</span> <span class="badge badge-pink">Developing</span></li>
+                <li><span class="label">🔹 Team Work</span> <span class="badge badge-purple">Strong</span></li>
+            </ul>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section-card">
+            <h2>💻 My Projects</h2>
+            <div class="project-grid">
+                <div class="project-item">
+                    <h3>🧮 Calculator Pro</h3>
+                    <p>Fully functional calculator with clean UI.</p>
+                    <a href="https://hadi45698.github.io/Abdul-hadi-calculatot/" target="_blank">🔗 Live Demo</a>
+                </div>
+                <div class="project-item">
+                    <h3>❌ Tic-Tac-Toe</h3>
+                    <p>Classic game with modern design.</p>
+                    <a href="https://hadi45698.github.io/Tic-Tac-Toe/" target="_blank">🔗 Live Demo</a>
+                </div>
+                <div class="project-item">
+                    <h3>🏏 Cricket Academy</h3>
+                    <p>Website for Elite Cricket Academy.</p>
+                    <a href="https://hadi45698.github.io/crickt-academy/" target="_blank">🔗 Live Demo</a>
+                </div>
+                <div class="project-item">
+                    <h3>🏫 Wonder World Academy</h3>
+                    <p>School website with facilities & FAQs.</p>
+                    <a href="https://hadi45698.github.io/wonder-world-academy/" target="_blank">🔗 Live Demo</a>
+                </div>
+            </div>
+            <p style="margin-top: 22px; font-size: 16px; color: #1e293b; background: #f8fbff; padding: 12px 20px; border-radius: 30px; border: 1px solid #dce5f0;">
+                ⭐ I built all these using HTML, CSS, and JavaScript. Every project taught me something new!
+            </p>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section-card">
+            <h2>📬 Contact Me</h2>
+            <div class="contact-bar">
+                <div><strong>📧 Email:</strong> <a href="mailto:hadialtaf090@gmail.com">hadialtaf090@gmail.com</a></div>
+                <div><strong>📞 Phone:</strong> <span style="color:#ffd966;">+92 314 2193 672</span></div>
+                <div><strong>📍 Address:</strong> <span style="color:#ffd966;">Shah Rasool Colony, Karachi</span></div>
+            </div>
+            <p style="margin-top: 18px; font-size: 17px; color: #0a2472; font-weight: 500;">
+                🌐 Feel free to reach out for collaboration, feedback, or just to say hello!
+            </p>
+        </section>
+
     </div>
 
-    <!-- ===== MAIN CONTENT ===== -->
-    <div class="main-content" id="home">
-
-        <div class="container">
-
-            <!-- ===== HERO ===== -->
-            <header class="hero reveal">
-                <div class="hero-left">
-                    <h1>Abdul <span>Hadi</span></h1>
-                    <div class="tagline">
-                        <i class="fas fa-graduation-cap"></i>
-                        Class 9 · Wonder World Academy
-                        <span style="opacity:0.5; margin:0 0.3rem;">|</span>
-                        <i class="fas fa-code"></i> Web Creator
-                    </div>
-                </div>
-                <div class="hero-right">
-                    <a href="mailto:hadialtaf05@gmail.com" aria-label="Email">
-                        <i class="fas fa-envelope"></i> hadialtaf05@gmail.com
-                    </a>
-                    <a href="tel:+923142193672" aria-label="Phone">
-                        <i class="fas fa-phone-alt"></i> 0314-2193672
-                    </a>
-                </div>
-            </header>
-
-            <!-- ===== ABOUT / INTRO ===== -->
-            <section style="margin-bottom: 2.5rem;">
-                <div class="glass-card reveal">
-                    <p style="font-size: 1.15rem; font-weight: 400; max-width: 800px;">
-                        <i class="fas fa-rocket" style="color: #1b3b5c; margin-right: 0.5rem;"></i>
-                        I'm a 9th-grade student with a passion for coding &amp; design.
-                        I build interactive web experiences — from games to school websites.
-                        Here's a showcase of my work.
-                    </p>
-                </div>
-            </section>
-
-            <!-- ===== PROJECTS ===== -->
-            <h2 class="section-title reveal" id="projects"><i class="fas fa-laptop-code"></i> My Projects</h2>
-            <div class="project-grid stagger-children">
-
-                <!-- 1. Tic-Tac-Toe -->
-                <div class="project-card">
-                    <div class="icon"><i class="fas fa-gamepad"></i></div>
-                    <h3>Tic Tac Toe</h3>
-                    <p>Classic two-player game with a sleek interface. Play against a friend and track turns.</p>
-                    <span class="tech-tag"><i class="fas fa-tag"></i> HTML · CSS · JS</span>
-                    <div class="btn-group">
-                        <a href="https://hadi45698.github.io/Tic-Tac-Toe/" target="_blank" class="btn btn-primary">
-                            <i class="fas fa-play"></i> Live Demo
-                        </a>
-                        <a href="https://github.com/hadi45698/Tic-Tac-Toe" target="_blank" class="btn btn-outline">
-                            <i class="fab fa-github"></i> Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. Wonder World Academy -->
-                <div class="project-card">
-                    <div class="icon"><i class="fas fa-school"></i></div>
-                    <h3>Wonder World Academy</h3>
-                    <p>Official school website — modern, informative, with admissions &amp; FAQ sections.</p>
-                    <span class="tech-tag"><i class="fas fa-tag"></i> HTML · CSS · responsive</span>
-                    <div class="btn-group">
-                        <a href="https://hadi45698.github.io/wonder-world-academy/" target="_blank" class="btn btn-primary">
-                            <i class="fas fa-globe"></i> Visit Site
-                        </a>
-                        <a href="https://github.com/hadi45698/wonder-world-academy" target="_blank" class="btn btn-outline">
-                            <i class="fab fa-github"></i> Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 3. Calculator / Chocolate Heaven -->
-                <div class="project-card">
-                    <div class="icon"><i class="fas fa-calculator"></i></div>
-                    <h3>Chocolate Heaven</h3>
-                    <p>Interactive calculator with a fun, sweet theme — practice tool for quick math.</p>
-                    <span class="tech-tag"><i class="fas fa-tag"></i> HTML · CSS · JS</span>
-                    <div class="btn-group">
-                        <a href="https://hadi45698.github.io/chocolate-heaven/" target="_blank" class="btn btn-primary">
-                            <i class="fas fa-arrow-right"></i> Try it
-                        </a>
-                        <a href="https://github.com/hadi45698/chocolate-heaven" target="_blank" class="btn btn-outline">
-                            <i class="fab fa-github"></i> Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 4. Cricket Academy -->
-                <div class="project-card">
-                    <div class="icon"><i class="fas fa-cricket"></i></div>
-                    <h3>Elite Cricket Academy</h3>
-                    <p>Sports academy landing page with programs, stats, and a professional look.</p>
-                    <span class="tech-tag"><i class="fas fa-tag"></i> HTML · CSS · responsive</span>
-                    <div class="btn-group">
-                        <a href="https://hadi45698.github.io/crickt-academy/" target="_blank" class="btn btn-primary">
-                            <i class="fas fa-eye"></i> View
-                        </a>
-                        <a href="https://github.com/hadi45698/crickt-academy" target="_blank" class="btn btn-outline">
-                            <i class="fab fa-github"></i> Code
-                        </a>
-                    </div>
-                </div>
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>📍 Abdul Hadi</h4>
+                <p>Shah Rasool Colony, Karachi</p>
+                <p>🇵🇰 Pakistan</p>
             </div>
-
-            <!-- ===== SCHOOL & CONTACT INFO ===== -->
-            <div class="info-row reveal" id="contact">
-                <div class="info-item">
-                    <i class="fas fa-building-columns"></i>
-                    <span><strong>Wonder World Academy</strong> · Class 9</span>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-envelope"></i>
-                    <a href="mailto:hadialtaf05@gmail.com">hadialtaf05@gmail.com</a>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-phone"></i>
-                    <a href="tel:+923142193672">0314-2193672</a>
-                </div>
-                <div class="info-item" style="margin-left: auto;">
-                    <i class="fas fa-map-pin"></i>
-                    <span>Shah Rasool Colony, Karachi</span>
-                </div>
+            <div class="footer-col">
+                <h4>📬 Quick Links</h4>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
             </div>
-
-            <!-- ===== TAG CLOUD ===== -->
-            <div class="tag-cloud reveal">
-                <span><i class="fas fa-check-circle"></i> Tic-Tac-Toe game</span>
-                <span><i class="fas fa-check-circle"></i> School website</span>
-                <span><i class="fas fa-check-circle"></i> Calculator (Chocolate Heaven)</span>
-                <span><i class="fas fa-check-circle"></i> Cricket Academy page</span>
-                <span><i class="fas fa-check-circle"></i> HTML5</span>
-                <span><i class="fas fa-check-circle"></i> CSS3</span>
-                <span><i class="fas fa-check-circle"></i> JavaScript</span>
+            <div class="footer-col">
+                <h4>📧 Email</h4>
+                <a href="mailto:hadialtaf090@gmail.com">hadialtaf090@gmail.com</a>
+                <p style="margin-top:4px;">📞 +92 314 2193 672</p>
             </div>
-
-            <!-- ===== FOOTER ===== -->
-            <footer class="footer reveal">
-                <div class="footer-content">
-                    <div class="footer-brand">
-                        <div class="made-by">
-                            Made with <span class="heart-pulse"><i class="fas fa-heart"></i></span> by <span>Abdul Hadi</span>
-                        </div>
-                        <div class="tagline">9th Grade · Web Developer in the making</div>
-                    </div>
-                    <div class="footer-links">
-                        <div class="link-group">
-                            <span class="label">Contact</span>
-                            <a href="mailto:hadialtaf05@gmail.com">
-                                <i class="fas fa-envelope"></i> hadialtaf05@gmail.com
-                            </a>
-                            <a href="tel:+923142193672">
-                                <i class="fas fa-phone-alt"></i> 0314-2193672
-                            </a>
-                        </div>
-                        <div class="link-group">
-                            <span class="label">Location</span>
-                            <a href="#">
-                                <i class="fas fa-map-pin"></i> Shah Rasool Colony, Karachi
-                            </a>
-                            <a href="#">
-                                <i class="fas fa-school"></i> Wonder World Academy
-                            </a>
-                        </div>
-                        <div class="link-group">
-                            <span class="label">Projects</span>
-                            <a href="https://hadi45698.github.io/Tic-Tac-Toe/" target="_blank">
-                                <i class="fas fa-gamepad"></i> Tic Tac Toe
-                            </a>
-                            <a href="https://hadi45698.github.io/wonder-world-academy/" target="_blank">
-                                <i class="fas fa-globe"></i> School Website
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    <span>© 2026 Abdul Hadi. All rights reserved.</span>
-                    <span>
-                        <span class="heart-pulse"><i class="fas fa-heart"></i></span>
-                        Built with passion · Pakistan
-                    </span>
-                </div>
-            </footer>
-
         </div>
-    </div>
+        <div class="footer-bottom">
+            © 2026 <span>Abdul Hadi</span> — Made by Abdul Hadi using HTML & CSS <br>
+            <span style="font-size:13px; opacity:0.8;">"Code, Learn, Grow"</span>
+        </div>
+    </footer>
 
-    <!-- ===== SCRIPTS ===== -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
+</div>
 
-            // ---------- SIDEBAR TOGGLE ----------
-            const hamburger = document.getElementById('hamburger');
-            const sidebar = document.getElementById('sidebar');
-            const sidebarOverlay = document.getElementById('sidebarOverlay');
-            const closeSidebar = document.getElementById('closeSidebar');
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+    // Mobile Menu Toggle
+    document.getElementById('menuToggle').addEventListener('click', function() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('open');
+    });
 
-            function openSidebar() {
-                sidebar.classList.add('open');
-                sidebarOverlay.classList.add('active');
-                hamburger.classList.add('active');
-                document.body.style.overflow = 'hidden';
+    // Photo Upload
+    document.getElementById('photoUpload').addEventListener('click', function() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const profileDiv = document.getElementById('photoUpload');
+                    profileDiv.style.backgroundImage = `url(${e.target.result})`;
+                    profileDiv.style.backgroundSize = 'cover';
+                    profileDiv.style.backgroundPosition = 'center';
+                    profileDiv.innerHTML = '';
+                };
+                reader.readAsDataURL(file);
             }
+        };
+        input.click();
+    });
 
-            function closeSidebarFn() {
-                sidebar.classList.remove('open');
-                sidebarOverlay.classList.remove('active');
-                hamburger.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-
-            hamburger.addEventListener('click', openSidebar);
-            closeSidebar.addEventListener('click', closeSidebarFn);
-            sidebarOverlay.addEventListener('click', closeSidebarFn);
-
-            document.querySelectorAll('.sidebar .nav-list a').forEach(link => {
-                link.addEventListener('click', closeSidebarFn);
-            });
-
-            // ---------- SCROLL ANIMATIONS ----------
-            function isInViewport(element, offset = 100) {
-                const rect = element.getBoundingClientRect();
-                const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-                return rect.top <= windowHeight - offset;
-            }
-
-            function activateReveals() {
-                document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(el => {
-                    if (isInViewport(el, 120) && !el.classList.contains('active')) {
-                        el.classList.add('active');
-                    }
-                });
-                document.querySelectorAll('.stagger-children').forEach(el => {
-                    if (isInViewport(el, 120) && !el.classList.contains('active')) {
-                        el.classList.add('active');
-                    }
-                });
-            }
-
-            setTimeout(activateReveals, 300);
-
-            let ticking = false;
-            window.addEventListener('scroll', function() {
-                if (!ticking) {
-                    window.requestAnimationFrame(function() {
-                        activateReveals();
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            });
-
-            window.addEventListener('resize', activateReveals);
-
-            // ---------- SMOOTH SCROLL ----------
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const target = document.querySelector(targetId);
-                    if (target) {
-                        e.preventDefault();
-                        const offset = 80;
-                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                        window.scrollTo({
-                            top: targetPosition,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.remove('open');
         });
-    </script>
+    });
+</script>
+
 </body>
 </html>
